@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.EmpExprMapper">
+
+
+    <insert id="insertBatch">
+        insert into emp_expr (emp_id, begin, end, company, job) values /*字段名一定要和数据库表中的一样*/
+        <foreach collection="exprList" item="expr" separator=",">/*exprList 是这个SQL语句绑定的mapper方法insertBatch的参数*/
+            (#{expr.empId}, #{expr.begin}, #{expr.end}, #{expr.company}, #{expr.job})
+        </foreach>
+    </insert>
+
+    <!--这是一个语句 ， 动态SQL-->
+    <delete id="deleteByIds">
+        delete from emp_expr where emp_id in
+        <foreach collection="array" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+
+    <!--根据添加员工工作经历  emp_expr表-->
+    <insert id="insertById">
+        insert into emp_expr(emp_id,begin,end,company,job) values
+        <foreach collection="list" item="e" separator=",">
+            (#{e.empId},#{e.begin},#{e.end},#{e.company},#{e.job})
+        </foreach>
+    </insert>
+
+</mapper>
+
+
+
